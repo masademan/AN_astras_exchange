@@ -2,9 +2,10 @@ import SignOutButton from "@/app/components/signOutButton";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Suspense } from "react";
-import { getAccountForUser, getRecentTransactions, requireProfile } from "@/lib/data";
+import { getAccountForUser, getRecentTransactions, isStaff, requireProfile } from "@/lib/data";
 import styles from "./dashboard.module.css";
 import Image from "next/image";
+import Link from "next/link";
 
 async function Dashboard() {
     const session = await auth();
@@ -33,15 +34,33 @@ async function Dashboard() {
                 <div>
                     <p>ASTRA TOKEN</p>
                     <h1>Welcome, { session.user.name }</h1>
-                    <p><Image 
+                    <p className={styles.avatarLine}>
+                        <Image 
                             src={ session.user.image }
                             width="30"
                             height="30"
                             alt="avatar photo"
-                        /> { session.user.email }</p>
+                        /> {' '}
+                        { session.user.email }</p>
                 </div>
             <SignOutButton />
             </header>
+            <section className={ styles.sectionBalance }>
+                <div className={ styles.balance }>
+                    <p className={ styles.textSM }>Available Balance</p>
+                    <p className={ styles.balanceAmountText }>{ account.balance.toLocaleString() } <span>AST</span></p>
+                    <p className={ styles.balanceFooter }>Astra Tokens</p>
+                </div>
+                <div>
+                    <p>Quick actions</p>
+                    <p>Move tokens around your school community</p>
+                    <div>
+                        <Link href="/transfer">Send Tokens</Link>
+                        <Link href="/transaction">History</Link>
+                    </div>
+                    { isStaff(profile.role) && <div><Link href="/admin">Open Admin Banking</Link></div> }
+                </div>
+            </section>
         </main>
     );
 }

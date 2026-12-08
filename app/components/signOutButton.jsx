@@ -1,4 +1,5 @@
 import { signOut } from "@/auth";
+import styles from "./button.module.css";
 
 function SignOutButton() {
     return (
@@ -6,7 +7,7 @@ function SignOutButton() {
             'use server'
             await signOut({ redirectTo: '/login' })
         }}>
-            <button type="submit">Sign Out</button>
+            <button type="submit" className={ styles.btn }>Sign Out</button>
         </form>
     );
 }
