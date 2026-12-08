@@ -58,7 +58,11 @@ async function Dashboard() {
                         <Link href="/transfer">Send Tokens</Link>
                         <Link href="/transaction">History</Link>
                     </div>
-                    { isStaff(profile.role) && <div><Link href="/admin">Open Admin Banking</Link></div> }
+                    { isStaff(profile.role) && (
+                        <div>
+                            <Link href="/admin">Open Admin Banking</Link>
+                        </div>
+                    ) }
                 </div>
             </section>
         </main>
