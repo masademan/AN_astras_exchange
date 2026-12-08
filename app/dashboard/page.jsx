@@ -2,6 +2,9 @@ import SignOutButton from "@/app/components/signOutButton";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Suspense } from "react";
+import { getAccountForUser, getRecentTransactions, requireProfile } from "@/lib/data";
+import styles from "./dashboard.module.css";
+import Image from "next/image";
 
 async function Dashboard() {
     const session = await auth();
@@ -10,20 +13,42 @@ async function Dashboard() {
         redirect('/login');
     }
 
-    console.log(session);
+    let profile;
+    try {
+        profile = await requireProfile();
+    } catch {
+        redirect('/login');
+    }
+
+    const account = await getAccountForUser(profile.id);
+    if (!account) throw new Error("Bank account not found.");
+
+    const transactions = await getRecentTransactions(account.id);
+
+    // console.log(session);
 
     return (
-        <main>
-            <h1>Welcome, {session.user.name}</h1>
-            <p>{session.user.email}</p>
+        <main className={styles.wrapper}>
+            <header className={styles.header}>
+                <div>
+                    <p>ASTRA TOKEN</p>
+                    <h1>Welcome, { session.user.name }</h1>
+                    <p><Image 
+                            src={ session.user.image }
+                            width="30"
+                            height="30"
+                            alt="avatar photo"
+                        /> { session.user.email }</p>
+                </div>
             <SignOutButton />
+            </header>
         </main>
     );
 }
 
 function DashboardPage() {
     return (
-        <Suspense fallback={ <main>Loading ...</main>}>
+        <Suspense fallback={ <main>Loading ...</main> }>
             <Dashboard />
         </Suspense>
     );
