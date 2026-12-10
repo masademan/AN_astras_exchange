@@ -60,7 +60,7 @@ async function Dashboard() {
                     </div>
                     { isStaff(profile.role) && (
                         <div>
-                            <Link href="/admin">Open Admin Banking</Link>
+                            <Link href="/admin">Open Admin Banking →</Link>
                         </div>
                     ) }
                 </div>
