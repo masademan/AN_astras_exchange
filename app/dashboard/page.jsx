@@ -2,12 +2,20 @@ import SignOutButton from "@/app/components/signOutButton";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Suspense } from "react";
-import { getAccountForUser, getRecentTransactions, isStaff, requireProfile } from "@/lib/data";
+import { connection } from 'next/server';
+import {
+    getAccountForUser,
+    getRecentTransactions,
+    isStaff,
+    requireProfile
+} from "@/lib/data";
 import styles from "./dashboard.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import btnStyles from "@/app/components/button.module.css";
 
 async function Dashboard() {
+    await connection();
     const session = await auth();
 
     if (!session?.user) {
@@ -51,12 +59,12 @@ async function Dashboard() {
                     <p className={ styles.balanceAmountText }>{ account.balance.toLocaleString() } <span>AST</span></p>
                     <p className={ styles.balanceFooter }>Astra Tokens</p>
                 </div>
-                <div>
-                    <p>Quick actions</p>
-                    <p>Move tokens around your school community</p>
-                    <div>
-                        <Link href="/transfer">Send Tokens</Link>
-                        <Link href="/transaction">History</Link>
+                <div className={ styles.panel }>
+                    <p className={ `${styles.textSM} ${styles.fontBold}` }>Quick actions</p>
+                    <p className={ styles.panelMuted }>Move tokens around your school community</p>
+                    <div className={ styles.transactionButtons }>
+                        <Link href="/transfer" className={ btnStyles.btnPrimary }>Send Tokens</Link>
+                        <Link href="/transaction" className={ btnStyles.btn }>History</Link>
                     </div>
                     { isStaff(profile.role) && (
                         <div>

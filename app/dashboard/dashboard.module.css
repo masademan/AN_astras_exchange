@@ -56,3 +56,32 @@
     font-size: 16px;
     margin-top: 18px;
 }
+
+.panel {
+    box-shadow:
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
+  padding: 28px;
+  border-radius: 8px;
+  background-color: rgb(70, 58, 141);
+}
+
+.fontBold {
+    font-weight: bold;
+}
+
+.panelMuted {
+    margin-top: 4px;
+    color: rgb(184, 184, 184);
+}
+
+.transactionButtons {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+    font-weight: bold;
+}
