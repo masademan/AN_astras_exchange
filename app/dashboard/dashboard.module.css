@@ -85,3 +85,8 @@
     gap: 8px;
     font-weight: bold;
 }
+
+.adminLink {
+    margin-top: 16px;
+    font-weight: bold;
+}

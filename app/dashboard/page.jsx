@@ -67,7 +67,7 @@ async function Dashboard() {
                         <Link href="/transaction" className={ btnStyles.btn }>History</Link>
                     </div>
                     { isStaff(profile.role) && (
-                        <div>
+                        <div className={ styles.adminLink }>
                             <Link href="/admin">Open Admin Banking →</Link>
                         </div>
                     ) }

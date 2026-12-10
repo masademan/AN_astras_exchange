@@ -42,7 +42,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                     const { error: accountError} = await supabase
                         .from("accounts")
-                        .upsert({ user_id: userData.id }, {ignoreDuplicates: true});
+                        .upsert(
+                            { user_id: userData.id },
+                            { onConflict: "user_id", ignoreDuplicates: true }
+                        );
 
                     if (accountError) throw new Error(accountError.message);
                 }
