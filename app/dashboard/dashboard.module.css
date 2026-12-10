@@ -89,4 +89,22 @@
 .adminLink {
     margin-top: 16px;
     font-weight: bold;
+    transition: 0.2s;
+}
+
+.adminLink:hover {
+    color: rgb(184, 184, 184);
+}
+
+.transactionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.transactionRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }

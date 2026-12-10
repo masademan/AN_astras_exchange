@@ -73,6 +73,27 @@ async function Dashboard() {
                     ) }
                 </div>
             </section>
+            <section className={ styles.panel }>
+                <div className={ styles.transactionHeader }>
+                    <h2>Recent Activity</h2>
+                    <Link href="/transactions" className={ styles.fontBold }> View All</Link>
+                </div>
+                <div>{transactions.length === 0 ?
+                    <p>No Transactions yet. Your banking activity will appear here</p>
+                    :
+                    <div>
+                        {transactions.map((transaction) => (
+                            <div className={ styles.transactionRow } key={ transaction.id }>
+                                <p>Time</p>
+                                <p>Amount</p>
+                                <p>Desc.</p>
+                                <p>From</p>
+                                <p>To</p>
+                            </div>
+                        ))}
+                    </div>
+                    }</div>
+            </section>
         </main>
     );
 }
