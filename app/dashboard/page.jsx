@@ -1,5 +1,7 @@
 import SignOutButton from "@/app/components/signOutButton";
 import formatDateTime from "@/app/components/transactionList";
+import btnStyles from "@/app/components/button.module.css";
+import transactionStyles from "@/app/components/transactionList.module.css";
 import Loading from "@/app/components/loadingMessage";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
@@ -15,8 +17,6 @@ import {
 import styles from "./dashboard.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import btnStyles from "@/app/components/button.module.css";
-import transactionStyles from "@/app/components/transactionList.module.css";
 
 async function Dashboard() {
     await connection();
@@ -87,7 +87,7 @@ async function Dashboard() {
                     <p>No Transactions yet. Your banking activity will appear here</p>
                     :
                     <div className={ transactionStyles.transactionGrid }>
-                        <div className={ `${ transactionStyles.transactionRow } ${ styles.fontBold }` }>
+                        <div className={ `${ transactionStyles.transactionRow } ${ transactionStyles.transactionRowHeader }` }>
                             <p>Time</p>
                             <p>Amount</p>
                             <p>Desc.</p>
