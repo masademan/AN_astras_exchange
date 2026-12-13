@@ -13,6 +13,7 @@ import {
 } from "@/lib/data";
 import styles from "./transfer.module.css";
 import Link from "next/link";
+import Image from "next/image";
 
 async function Tranfer() {
     await connection();
@@ -36,6 +37,21 @@ async function Tranfer() {
         <main className={ styles.wrapper }>
             <section className={ styles.dashboardLink }>
                 <Link href="/dashboard">← Back to dashboard</Link>
+            </section>
+            <section className={ styles.sectionBalance }>
+                <div className={ styles.balance }>
+                    <p className={ styles.textSM }>Available Balance</p>
+                    <p className={ styles.balanceAmountText }>{ account.balance.toLocaleString() } <span>AST</span></p>
+                    <p className={ styles.balanceFooter }>Astra Tokens</p>
+                </div>
+                <div className={ styles.panel }>
+                    <p className={ `${styles.textSM} ${styles.fontBold}` }>Quick actions</p>
+                    <p className={ styles.panelMuted }>Move tokens around your school community</p>
+                    <div className={ styles.transactionButtons }>
+                        <Link href="/transfer" className={ btnStyles.btnPrimary }>Send Tokens</Link>
+                        <Link href="/transactions" className={ btnStyles.btn }>History</Link>
+                    </div>
+                </div>
             </section>
         </main>
     );

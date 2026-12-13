@@ -22,3 +22,7 @@
     font-weight: bold;
     padding-bottom: 10px;
 }
+
+.dashboardLink:hover {
+    color: rgb(184, 184, 184);
+}
