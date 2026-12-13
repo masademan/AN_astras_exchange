@@ -7,12 +7,30 @@ import {
     getAccountForUser,
     getRecentTransactions,
     isStaff,
-    requireProfile
+    requireProfile,
+    getNameByAccountID,
 } from "@/lib/data";
 import styles from "./dashboard.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import btnStyles from "@/app/components/button.module.css";
+
+function formatDateTime(createdAt) {
+    const date = new Date(createdAt);
+
+    const formattedDateTime = date.toLocaleString(
+        "en-US",
+        {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+        }
+    );
+
+    return formattedDateTime;
+}
 
 async function Dashboard() {
     await connection();
@@ -32,7 +50,8 @@ async function Dashboard() {
     const account = await getAccountForUser(profile.id);
     if (!account) throw new Error("Bank account not found.");
 
-    const transactions = await getRecentTransactions(account.id);
+    const maxTransactions = 15;
+    const transactions = await getRecentTransactions(account.id, maxTransactions);
 
     // console.log(session);
 
@@ -81,16 +100,28 @@ async function Dashboard() {
                 <div>{transactions.length === 0 ?
                     <p>No Transactions yet. Your banking activity will appear here</p>
                     :
-                    <div>
+                    <div className={ styles.transactionGrid }>
+                        <div className={ `${ styles.transactionRow } ${ styles.fontBold }` }>
+                            <p>Time</p>
+                            <p>Amount</p>
+                            <p>Desc.</p>
+                            <p>From</p>
+                            <p>To</p>
+                        </div>
                         {transactions.map((transaction) => (
                             <div className={ styles.transactionRow } key={ transaction.id }>
-                                <p>Time</p>
-                                <p>Amount</p>
-                                <p>Desc.</p>
-                                <p>From</p>
-                                <p>To</p>
+                                <p>{ formatDateTime(transaction.created_at_utc) }</p>
+                                <p>{ transaction.amount }</p>
+                                <p>{ transaction.description }</p>
+                                <p>{ getNameByAccountID(transaction.from_account_id) }</p>
+                                <p>{ getNameByAccountID(transaction.to_account_id) }</p>
                             </div>
                         ))}
+                        {transactions.length === maxTransactions && 
+                            <div className={ styles.transactionContinue }>
+                                <p>. . .</p>
+                            </div>
+                        }
                     </div>
                     }</div>
             </section>
