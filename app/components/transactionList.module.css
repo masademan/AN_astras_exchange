@@ -1,0 +1,19 @@
+.transactionGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+}
+
+.transactionRow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    gap: 16px;
+}
+
+.transactionContinue {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}

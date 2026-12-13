@@ -1,4 +1,6 @@
 import SignOutButton from "@/app/components/signOutButton";
+import formatDateTime from "@/app/components/transactionList";
+import Loading from "@/app/components/loadingMessage";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Suspense } from "react";
@@ -14,23 +16,7 @@ import styles from "./dashboard.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import btnStyles from "@/app/components/button.module.css";
-
-function formatDateTime(createdAt) {
-    const date = new Date(createdAt);
-
-    const formattedDateTime = date.toLocaleString(
-        "en-US",
-        {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "numeric",
-            minute: "2-digit",
-        }
-    );
-
-    return formattedDateTime;
-}
+import transactionStyles from "@/app/components/transactionList.module.css";
 
 async function Dashboard() {
     await connection();
@@ -83,7 +69,7 @@ async function Dashboard() {
                     <p className={ styles.panelMuted }>Move tokens around your school community</p>
                     <div className={ styles.transactionButtons }>
                         <Link href="/transfer" className={ btnStyles.btnPrimary }>Send Tokens</Link>
-                        <Link href="/transaction" className={ btnStyles.btn }>History</Link>
+                        <Link href="/transactions" className={ btnStyles.btn }>History</Link>
                     </div>
                     { isStaff(profile.role) && (
                         <div className={ styles.adminLink }>
@@ -100,8 +86,8 @@ async function Dashboard() {
                 <div>{transactions.length === 0 ?
                     <p>No Transactions yet. Your banking activity will appear here</p>
                     :
-                    <div className={ styles.transactionGrid }>
-                        <div className={ `${ styles.transactionRow } ${ styles.fontBold }` }>
+                    <div className={ transactionStyles.transactionGrid }>
+                        <div className={ `${ transactionStyles.transactionRow } ${ styles.fontBold }` }>
                             <p>Time</p>
                             <p>Amount</p>
                             <p>Desc.</p>
@@ -109,7 +95,7 @@ async function Dashboard() {
                             <p>To</p>
                         </div>
                         {transactions.map((transaction) => (
-                            <div className={ styles.transactionRow } key={ transaction.id }>
+                            <div className={ transactionStyles.transactionRow } key={ transaction.id }>
                                 <p>{ formatDateTime(transaction.created_at_utc) }</p>
                                 <p>{ transaction.amount }</p>
                                 <p>{ transaction.description }</p>
@@ -118,7 +104,7 @@ async function Dashboard() {
                             </div>
                         ))}
                         {transactions.length === maxTransactions && 
-                            <div className={ styles.transactionContinue }>
+                            <div className={ transactionStyles.transactionContinue }>
                                 <p>. . .</p>
                             </div>
                         }
@@ -131,7 +117,7 @@ async function Dashboard() {
 
 function DashboardPage() {
     return (
-        <Suspense fallback={ <main>Loading ...</main> }>
+        <Suspense fallback={ <Loading /> }>
             <Dashboard />
         </Suspense>
     );
