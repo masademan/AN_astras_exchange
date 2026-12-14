@@ -10,7 +10,7 @@ import Image from "next/image";
 const MAX_DESC_LENGTH = 100;
 
 export default function TransferForm({ balance, allUserFullNames }) {
-    const [recipient, setRecipient] = useState("");
+    const [recipient, setRecipient] = useState("---");
     const [recipientStatus, setRecipientStatus] = useState("empty");
     const [amount, setAmount] = useState("");
     const [description, setDescription] = useState("");
@@ -18,11 +18,10 @@ export default function TransferForm({ balance, allUserFullNames }) {
 
     const [submitState, formAction, isPending] = useActionState(transferAST, {
         error: null,
-        success: null,
     });
 
     useEffect(() => {
-        if (!recipient.trim()) {
+        if (recipient.trim() === "---") {
             setRecipientStatus("empty");
             setAvatarUrl(null);
             return;
@@ -44,7 +43,9 @@ export default function TransferForm({ balance, allUserFullNames }) {
 
     // Live error checks as the user types
     let liveError = null;
-    if (recipientStatus === "not_found") {
+    if (recipient === "---") {
+        liveError = "";
+    } else if (recipientStatus === "not_found") {
         liveError = "Recipient not found";
     } else if (recipientStatus === "frozen") {
         liveError = "This recipient's account is frozen";
@@ -56,7 +57,7 @@ export default function TransferForm({ balance, allUserFullNames }) {
         liveError = `Description is too long (${description.length}/${MAX_DESC_LENGTH})`;
     }
 
-    const displayMessage = liveError || submitState.error || submitState.success;
+    const displayMessage = liveError || submitState.error;
 
     return (
         <main className={styles.wrapper}>

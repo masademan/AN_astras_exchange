@@ -28,17 +28,15 @@ async function Astras() {
     if (!isStaff(profile.role)) {
         redirect("/dashboard");
     }
-        
-    const allFullNames = await getAllUserFullNames();
-    allFullNames.unshift("---");
     
-    const nameIndex = allFullNames.indexOf(profile.full_name);
-    if (nameIndex !== -1) {
-        allFullNames.splice(nameIndex, 1);
-    }
+    const allRecipientFullNames = await getAllUserFullNames();
+    allRecipientFullNames.unshift("---");
+    
+    const allSenderFullNames = await getAllUserFullNames();
+    allSenderFullNames.unshift("Admin");
 
     return (
-        <AdminAstras allUserFullNames={ allFullNames } />
+        <AdminAstras allSenderFullNames={ allSenderFullNames } allRecipientFullNames={ allRecipientFullNames } />
     );
 }
 

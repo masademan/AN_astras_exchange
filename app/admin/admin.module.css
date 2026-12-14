@@ -24,6 +24,7 @@
 .dashboardLink {
     font-weight: bold;
     padding-bottom: 10px;
+    font-size: 26px;
 }
 
 .dashboardLink:hover {
