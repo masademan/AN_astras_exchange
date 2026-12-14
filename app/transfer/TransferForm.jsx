@@ -106,7 +106,7 @@ export default function TransferForm({ balance, allUserFullNames }) {
                                 inputMode="numeric"
                                 value={amount}
                                 onChange={handleAmountChange}
-                                placeholder="---"
+                                placeholder="Amount to transfer"
                                 required
                             />
                         </div>

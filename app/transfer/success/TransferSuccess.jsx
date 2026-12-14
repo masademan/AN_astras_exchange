@@ -11,7 +11,7 @@ export default async function TransferSuccess({ recipientId, amount }) {
                 </section>
                 <section>
                     <div className={ styles.panel }>
-                        <p>Invalid transaction success link, return to dashbaord</p>
+                        <p>Invalid transaction success link, return to dashboard</p>
                     </div>
                 </section>
             </main>

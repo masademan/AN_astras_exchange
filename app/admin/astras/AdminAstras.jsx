@@ -15,6 +15,8 @@ import {
 } from "./actions";
 import styles from "./adminAstras.module.css";
 
+const MAX_DESC_LENGTH = 100;
+
 function isNumeric(str) {
   if (typeof str !== 'string') return false;
   return str.trim() !== '' && Number.isFinite(Number(str));
@@ -72,6 +74,23 @@ export default function AdminAstras({ allFullNames }) {
         setAmount(cleanedValue);
     };
 
+    const handleNameSwap = () => {
+        const oldSenderName = senderName;
+        setSenderName(receiverName);
+        setReceiverName(oldSenderName);
+    };
+
+    let displayMessage = null;
+    if (senderName === receiverName && senderName !== "---") {
+        displayMessage = "Sender and reciever can't be the same";
+    } else if (isNumeric(amount) && Number(amount) === 0) {
+        displayMessage = "Cannot transfer 0 Astras";
+    } else if (isNumeric(amount) && Number(amount) > senderBalance) {
+        displayMessage = "Sender's balance doesn't have enough Astras";
+    } else if (description.length > MAX_DESC_LENGTH) {
+        displayMessage = `Description is too long (${description.length}/${MAX_DESC_LENGTH})`;
+    }
+
     return (
         <main className={ styles.wrapper }>
             <section className={styles.adminPageLink}>
@@ -103,7 +122,7 @@ export default function AdminAstras({ allFullNames }) {
                                 ))}
                             </select>
                         </div>
-                        <p className={ styles.senderBalance }>Balance: { senderBalance } Astra{isNumeric(senderBalance) && Number(senderBalance) !== 1 && "s"}</p>
+                        <p className={ styles.senderBalance }>Sender Balance: { senderBalance } Astra{isNumeric(senderBalance) && Number(senderBalance) !== 1 && "s"}</p>
                     </div>
                     
                     <div className={ styles.receiverSelect }>
@@ -130,7 +149,7 @@ export default function AdminAstras({ allFullNames }) {
                                 ))}
                             </select>
                         </div>
-                        <p className={ styles.receiverBalance }>Balance: { receiverBalance } Astra{isNumeric(receiverBalance) && Number(receiverBalance) !== 1 && "s"}</p>
+                        <p className={ styles.receiverBalance }>Receiver Balance: { receiverBalance } Astra{isNumeric(receiverBalance) && Number(receiverBalance) !== 1 && "s"}</p>
                     </div>
 
                     
@@ -141,7 +160,7 @@ export default function AdminAstras({ allFullNames }) {
                             inputMode="numeric"
                             value={amount}
                             onChange={handleAmountChange}
-                            placeholder="---"
+                            placeholder="Amount to transfer"
                             required
                         />
                     </div>
@@ -158,18 +177,25 @@ export default function AdminAstras({ allFullNames }) {
                 </div>
                 
                 <div className={ `${ styles.panel } ${ styles.submissionArea }` }>
-                    {/* {displayMessage && (
+                    {displayMessage && (
                         <div className={ styles.fontBold }>
                             <p>{displayMessage}</p>
                         </div>
-                    )} */}
-                    <div>
+                    )}
+                    <div className={ styles.transferButtons }>
                         <button
                             type="submit"
                             className={ btnStyles.btn }
-                            // disabled={Boolean(liveError) || isPending || recipientStatus !== "ok" || !amount}
+                            disabled={senderName === "---" || receiverName === "---" || amount === "" || displayMessage}
                         >
                             {isPending ? "Sending..." : "Transfer AST"}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleNameSwap}
+                            className={ btnStyles.btnPrimary }
+                        >
+                            Swap names
                         </button>
                     </div>
                 </div>
