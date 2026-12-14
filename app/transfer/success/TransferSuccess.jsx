@@ -29,7 +29,7 @@ export default async function TransferSuccess({ recipientId, amount }) {
             <section>
                 <div className={ styles.panel }>
                     <p>Successfully sent</p>
-                    <p className={ styles.fontBold }>{ amount.toLocaleString() } Astra{ amount > 1 && "s" }</p>
+                    <p className={ styles.fontBold }>{ amount.toLocaleString() } Astra{ amount !== 1 && "s" }</p>
                     <p>to</p>
                     <p className={ styles.fontBold }>{ recipientName }</p>
                 </div>

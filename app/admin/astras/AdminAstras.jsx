@@ -8,10 +8,172 @@ import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import btnStyles from "@/app/components/button.module.css";
 import Image from "next/image";
+import { 
+    transferASTAdmin,
+    getProfileInfoByName,
+    getAccountByUserID,
+} from "./actions";
 import styles from "./adminAstras.module.css";
 
-export default function AdminAstras({ allSenderFullNames, allRecipientFullNames }) {
+function isNumeric(str) {
+  if (typeof str !== 'string') return false;
+  return str.trim() !== '' && Number.isFinite(Number(str));
+}
+
+export default function AdminAstras({ allFullNames }) {
+    const [senderName, setSenderName] = useState("---");
+    const [senderAvatarUrl, setSenderAvatarUrl] = useState(null);
+    const [senderBalance, setSenderBalance] = useState("--");
+    const [receiverName, setReceiverName] = useState("---");
+    const [receiverAvatarUrl, setReceiverAvatarUrl] = useState(null);
+    const [receiverBalance, setReceiverBalance] = useState("--");
+    const [amount, setAmount] = useState("");
+    const [description, setDescription] = useState("");
+
+    const [_, formAction, isPending] = useActionState(transferASTAdmin);
+    
+    useEffect(() => {
+        const validSender = senderName.trim() !== "---";
+        const validReceiver = receiverName.trim() !== "---";
+
+        if (!validSender) {
+            setSenderAvatarUrl(null);
+            setSenderBalance("--");
+        }
+        if (!validReceiver) {
+            setReceiverAvatarUrl(null);
+            setReceiverBalance("--");
+        }
+        if (!validSender && !validReceiver) {
+            return;
+        }
+
+        const timer = setTimeout(async () => {
+            if (validSender) {
+                const senderProfile = await getProfileInfoByName(senderName);
+                const senderAccount = await getAccountByUserID(senderProfile.id);
+                setSenderAvatarUrl(senderProfile.avatar_url);
+                setSenderBalance(senderName !== "ADMIN" ? senderAccount.balance.toLocaleString() : "∞");
+            }
+
+            if (validReceiver) {
+                const receiverProfile = await getProfileInfoByName(receiverName);
+                const receiverAccount = await getAccountByUserID(receiverProfile.id);
+                setReceiverAvatarUrl(receiverProfile.avatar_url);
+                setReceiverBalance(receiverName !== "ADMIN" ? receiverAccount.balance.toLocaleString() : "∞");
+            }
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [senderName, receiverName]);
+
+    const handleAmountChange = (e) => {
+        const cleanedValue = e.target.value.replace(/[^0-9]/g, "");
+        setAmount(cleanedValue);
+    };
+
     return (
-        <main>test roles</main>
+        <main className={ styles.wrapper }>
+            <section className={styles.adminPageLink}>
+                <Link href="/admin">← Back to admin page</Link>
+            </section>
+            <form action={formAction} className={ styles.sectionTransfer }>
+                <div className={ `${ styles.panel } ${ styles.transferPanel }` }>
+                    <div className={ styles.senderSelect }>
+                        <div className={ styles.senderNameSelect }>
+                            {senderAvatarUrl !== null && senderAvatarUrl !== "" && (
+                                <Image 
+                                    src={ senderAvatarUrl }
+                                    width="30"
+                                    height="30"
+                                    alt="avatar photo"
+                                />
+                            )}
+                            <select
+                                value={ senderName }
+                                name="sender"
+                                onChange={(e) => setSenderName(e.target.value)}
+                                placeholder="Sender name"
+                                required
+                            >
+                                {allFullNames.map((item) => (
+                                    <option key={ item } value={ item }>
+                                        { item }
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <p className={ styles.senderBalance }>Balance: { senderBalance } Astra{isNumeric(senderBalance) && Number(senderBalance) !== 1 && "s"}</p>
+                    </div>
+                    
+                    <div className={ styles.receiverSelect }>
+                        <div className={ styles.receiverNameSelect }>
+                            {receiverAvatarUrl !== null && receiverAvatarUrl !== "" && (
+                                <Image 
+                                    src={ receiverAvatarUrl }
+                                    width="30"
+                                    height="30"
+                                    alt="avatar photo"
+                                />
+                            )}
+                            <select
+                                value={ receiverName }
+                                name="receiver"
+                                onChange={(e) => setReceiverName(e.target.value)}
+                                placeholder="Receiver name"
+                                required
+                            >
+                                {allFullNames.map((item) => (
+                                    <option key={ item } value={ item }>
+                                        { item }
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <p className={ styles.receiverBalance }>Balance: { receiverBalance } Astra{isNumeric(receiverBalance) && Number(receiverBalance) !== 1 && "s"}</p>
+                    </div>
+
+                    
+                    <div className={styles.amountSelect}>
+                        <input
+                            name="amount"
+                            type="text"
+                            inputMode="numeric"
+                            value={amount}
+                            onChange={handleAmountChange}
+                            placeholder="---"
+                            required
+                        />
+                    </div>
+
+                    <div className={styles.descriptionPrompt}>
+                        <input
+                            name="description"
+                            type="text"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            placeholder="Description (optional)"
+                        />
+                    </div>
+                </div>
+                
+                <div className={ `${ styles.panel } ${ styles.submissionArea }` }>
+                    {/* {displayMessage && (
+                        <div className={ styles.fontBold }>
+                            <p>{displayMessage}</p>
+                        </div>
+                    )} */}
+                    <div>
+                        <button
+                            type="submit"
+                            className={ btnStyles.btn }
+                            // disabled={Boolean(liveError) || isPending || recipientStatus !== "ok" || !amount}
+                        >
+                            {isPending ? "Sending..." : "Transfer AST"}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
     );
 };

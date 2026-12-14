@@ -29,14 +29,11 @@ async function Astras() {
         redirect("/dashboard");
     }
     
-    const allRecipientFullNames = await getAllUserFullNames();
-    allRecipientFullNames.unshift("---");
-    
-    const allSenderFullNames = await getAllUserFullNames();
-    allSenderFullNames.unshift("Admin");
+    const allFullNames = await getAllUserFullNames();
+    allFullNames.unshift("---");
 
     return (
-        <AdminAstras allSenderFullNames={ allSenderFullNames } allRecipientFullNames={ allRecipientFullNames } />
+        <AdminAstras allFullNames={ allFullNames } />
     );
 }
 
