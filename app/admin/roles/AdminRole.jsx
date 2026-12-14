@@ -95,7 +95,7 @@ export default function AdminRole({ allRoleValues, allUserFullNames }) {
                         <button
                             type="submit"
                             className={ btnStyles.btn }
-                            disabled={ userChosen === "---" || roleChosen === "---" }
+                            disabled={ userChosen === "---" || roleChosen === "---" || roleChosen === currentRole }
                         >
                             {isPending ? "Setting role..." : "Set role"}
                         </button>
