@@ -102,3 +102,13 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
+
+.recipientSelect {}
+
+.amountSelect {}
+
+.descriptionPrompt {}
+
+.transferMessage {}
+
+.transferButton {}

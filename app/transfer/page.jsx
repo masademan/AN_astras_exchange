@@ -24,7 +24,7 @@ async function TransferContent() {
     const account = await getAccountForUser(profile.id);
     if (!account) throw new Error("Bank account not found.");
 
-    return <TransferForm balance={account.balance} />;
+    return <TransferForm balance={ account.balance } />;
 }
 
 export default function TransferPage() {

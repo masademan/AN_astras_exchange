@@ -12,6 +12,10 @@
     background-color: rgb(93, 93, 93);
 }
 
+.btn:disabled {
+    border: 1px solid #68666b;
+}
+
 .btnPrimary {
     padding: 12px 16px;
     border: 1px solid #e5e2e8;

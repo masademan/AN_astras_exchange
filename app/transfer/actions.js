@@ -15,17 +15,17 @@ const MAX_DESC_LENGTH = 100;
 
 export async function checkRecipient(recipientName) {
     const session = await auth();
-    if (!session?.user) return { status: "unauthorized" };
+    if (!session?.user) return { status: "unauthorized", avatarUrl: null };
 
     const name = recipientName.trim();
-    if (!name) return { status: "empty" };
+    if (!name) return { status: "empty", avatarUrl: null };
 
     const recipient = await getUserByName(name);
 
-    if (!recipient) return { status: "not_found" };
-    if (isFrozen(recipient.role) || isBanned(recipient.role)) return { status: "frozen" };
+    if (!recipient) return { status: "not_found", avatarUrl: null };
+    if (isFrozen(recipient.role) || isBanned(recipient.role)) return { status: "frozen", avatarUrl: recipient.avatar_url };
 
-    return { status: "ok" };
+    return { status: "ok", avatarUrl: recipient.avatar_url };
 }
 
 export async function transferAST(prevState_, formData) {
@@ -84,6 +84,6 @@ export async function transferAST(prevState_, formData) {
 
     if (transactionError) throw new Error(transactionError.message);
     
-    redirect("/dashboard");
+    redirect("/transferSuccess");
     // return { error: null, success: `Sent ${amount.toLocaleString()} AST to ${recipientName}!` };
 }

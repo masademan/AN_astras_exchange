@@ -5,6 +5,7 @@ import Link from "next/link";
 import btnStyles from "@/app/components/button.module.css";
 import styles from "./transfer.module.css";
 import { checkRecipient, transferAST } from "./actions.js";
+import Image from "next/image";
 
 const MAX_DESC_LENGTH = 100;
 
@@ -13,6 +14,7 @@ export default function TransferForm({ balance }) {
     const [recipientStatus, setRecipientStatus] = useState("empty");
     const [amount, setAmount] = useState("");
     const [description, setDescription] = useState("");
+    const [avatarUrl, setAvatarUrl] = useState(null);
 
     const [submitState, formAction, isPending] = useActionState(transferAST, {
         error: null,
@@ -28,6 +30,7 @@ export default function TransferForm({ balance }) {
         const timer = setTimeout(async () => {
             const result = await checkRecipient(recipient);
             setRecipientStatus(result.status);
+            setAvatarUrl(result.avatarUrl);
         }, 300);
 
         return () => clearTimeout(timer);
@@ -70,6 +73,14 @@ export default function TransferForm({ balance }) {
                 <div className={styles.panel}>
                     <div className={styles.transferPanel}>
                         <div className={styles.recipientSelect}>
+                            {avatarUrl !== null && avatarUrl !== "" && (
+                                <Image 
+                                    src={ avatarUrl }
+                                    width="30"
+                                    height="30"
+                                    alt="avatar photo"
+                                />
+                            )}
                             <input
                                 name="recipient"
                                 type="text"
@@ -109,7 +120,7 @@ export default function TransferForm({ balance }) {
                     <div className={styles.transferButton}>
                         <button
                             type="submit"
-                            className={btnStyles.button}
+                            className={ btnStyles.btn }
                             disabled={Boolean(liveError) || isPending || recipientStatus !== "ok" || !amount}
                         >
                             {isPending ? "Sending..." : "Transfer AST"}
