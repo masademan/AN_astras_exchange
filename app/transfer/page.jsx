@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { getAccountForUser, requireProfile } from "@/lib/data";
+import { getAccountForUser, requireProfile, isFrozen, isBanned } from "@/lib/data";
 import Loading from "@/app/components/loadingMessage";
 import TransferForm from "./TransferForm.jsx";
 
@@ -19,6 +19,14 @@ async function TransferContent() {
         profile = await requireProfile();
     } catch {
         redirect('/login');
+    }
+
+    if (isFrozen(profile.role)) {
+        redirect("/transfer/frozen");
+    }
+
+    if (isBanned(profile.role)) {
+        redirect("/banned");
     }
 
     const account = await getAccountForUser(profile.id);

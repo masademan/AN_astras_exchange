@@ -13,6 +13,8 @@ import {
     isStaff,
     requireProfile,
     getNameByAccountID,
+    isBanned,
+    isFrozen,
 } from "@/lib/data";
 import styles from "./dashboard.module.css";
 import Image from "next/image";
@@ -31,6 +33,10 @@ async function Dashboard() {
         profile = await requireProfile();
     } catch {
         redirect('/login');
+    }
+
+    if (isBanned(profile.role)) {
+        redirect("/banned");
     }
 
     const account = await getAccountForUser(profile.id);
@@ -58,6 +64,20 @@ async function Dashboard() {
                 </div>
             <SignOutButton />
             </header>
+            { isFrozen(profile.role) && (
+            <section className={ `${styles.panel} ${styles.noticePanel}` }>
+                <div>
+                    <p className={ styles.noticeText }>
+                        NOTICE
+                    </p>
+                </div>
+                <div>
+                    <p className={ styles.noticeMessageText }>
+                        Your account has been frozen! Contact an administrator to unfreeze your account.
+                    </p>
+                </div>
+            </section>
+            )}
             <section className={ styles.sectionBalance }>
                 <div className={ styles.balance }>
                     <p className={ styles.textSM }>Available Balance</p>

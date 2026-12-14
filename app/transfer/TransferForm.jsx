@@ -44,17 +44,20 @@ export default function TransferForm({ balance }) {
     // Live error checks as the user types
     let liveError = null;
     if (recipientStatus === "not_found") {
-        liveError = "Recipient not found.";
+        liveError = "Recipient not found";
     } else if (recipientStatus === "frozen") {
-        liveError = "This recipient's account is frozen.";
+        liveError = "This recipient's account is frozen";
     } else if (amount && Number(amount) > balance) {
-        liveError = "Insufficient funds for this transfer.";
+        liveError = "Insufficient funds for this transfer";
+    } else if (amount && Number(amount) === 0) {
+        liveError = "Cannot transfer 0 Astras";
     } else if (description.length > MAX_DESC_LENGTH) {
-        liveError = `Description is too long (${description.length}/${MAX_DESC_LENGTH}).`;
+        liveError = `Description is too long (${description.length}/${MAX_DESC_LENGTH})`;
     }
 
     const displayMessage = liveError || submitState.error || submitState.success;
-
+    console.log(displayMessage);
+    
     return (
         <main className={styles.wrapper}>
             <section className={styles.dashboardLink}>
@@ -95,7 +98,7 @@ export default function TransferForm({ balance }) {
                                 name="amount"
                                 type="text"
                                 inputMode="numeric"
-                                pattern="[1-9][0-9]*"
+                                // pattern="[1-9][0-9]*"
                                 value={amount}
                                 onChange={handleAmountChange}
                                 placeholder="0"

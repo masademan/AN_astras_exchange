@@ -30,49 +30,49 @@ export async function checkRecipient(recipientName) {
 
 export async function transferAST(prevState_, formData) {
     const session = await auth();
-    if (!session?.user) return { error: "Not logged in." };
+    if (!session?.user) return { error: "Not logged in" };
 
     const profile = await requireProfile();
     const senderAccount = await getAccountForUser(profile.id);
-    if (!senderAccount) return { error: "Sender account not found." };
+    if (!senderAccount) return { error: "Sender account not found" };
 
     const recipientName = String(formData.get("recipient") ?? "").trim();
     const rawAmount = String(formData.get("amount") ?? "");
     const description = String(formData.get("description") ?? "");
 
     if (!/^[1-9][0-9]*$/.test(rawAmount)) {
-        return { error: "Enter a whole number greater than 0." };
+        return { error: "Enter a whole number greater than 0" };
     }
     if (description.length > MAX_DESC_LENGTH) {
-        return { error: `Description cannot exceed ${MAX_DESC_LENGTH} characters.` };
+        return { error: `Description cannot exceed ${MAX_DESC_LENGTH} characters` };
     }
 
     const amount = Number(rawAmount);
     if (amount > senderAccount.balance) {
-        return { error: "Insufficient Astra Tokens." };
+        return { error: "Insufficient Astras" };
     }
 
     const recipient = await getUserByName(recipientName);
     const recipientAccount = await getAccountForUser(recipient.id);
-    if (!recipient) return { error: "Recipient does not exist." };
-    if (isFrozen(recipient.role) || isBanned(recipient.role)) return { error: "Recipient account is frozen." };
-    if (recipientAccount.id === senderAccount.id) return { error: "You cannot transfer to yourself." };
+    if (!recipient) return { error: "Recipient does not exist" };
+    if (isFrozen(recipient.role) || isBanned(recipient.role)) return { error: "Recipient account is frozen" };
+    if (recipientAccount.id === senderAccount.id) return { error: "You cannot transfer to yourself" };
 
 
     // Transfer the Astras
-    const { error: senderAccountError } = await supabaseAdmin
-        .from("accounts")
-        .update({ balance: senderAccount.balance - amount })
-        .eq("id", senderAccount.id);
+    // const { error: senderAccountError } = await supabaseAdmin
+    //     .from("accounts")
+    //     .update({ balance: senderAccount.balance - amount })
+    //     .eq("id", senderAccount.id);
 
-    if (senderAccountError) throw new Error(senderAccountError.message);
+    // if (senderAccountError) throw new Error(senderAccountError.message);
 
-    const { error: recipientAccountError } = await supabaseAdmin
-        .from("accounts")
-        .update({ balance: recipientAccount.balance + amount })
-        .eq("id", recipientAccount.id);
+    // const { error: recipientAccountError } = await supabaseAdmin
+    //     .from("accounts")
+    //     .update({ balance: recipientAccount.balance + amount })
+    //     .eq("id", recipientAccount.id);
 
-    if (recipientAccountError) throw new Error(recipientAccountError.message);
+    // if (recipientAccountError) throw new Error(recipientAccountError.message);
 
 
     // Add transaction to database

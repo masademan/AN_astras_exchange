@@ -102,3 +102,20 @@
     align-items: center;
     margin-bottom: 4px;
 }
+
+.noticePanel {
+    margin-bottom: 32px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 0.5fr 1.5fr;
+    align-items: center;
+}
+
+.noticeText {
+    font-weight: bold;
+    font-size: 23px;
+}
+
+.noticeMessageText {
+    font-size: 18px;
+}
