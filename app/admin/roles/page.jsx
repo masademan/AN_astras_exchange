@@ -36,7 +36,12 @@ async function Roles() {
     const allFullNames = await getAllUserFullNames();
     allFullNames.unshift("---");
     
-    const nameIndex = allFullNames.indexOf(profile.full_name);
+    let nameIndex = allFullNames.indexOf(profile.full_name);
+    if (nameIndex !== -1) {
+        allFullNames.splice(nameIndex, 1);
+    }
+    
+    nameIndex = allFullNames.indexOf("ADMIN");
     if (nameIndex !== -1) {
         allFullNames.splice(nameIndex, 1);
     }
