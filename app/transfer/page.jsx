@@ -2,7 +2,13 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { getAccountForUser, requireProfile, isFrozen, isBanned } from "@/lib/data";
+import {
+    getAccountForUser,
+    requireProfile,
+    getAllUserFullNames,
+    isFrozen,
+    isBanned,
+} from "@/lib/data";
 import Loading from "@/app/components/loadingMessage";
 import TransferForm from "./TransferForm.jsx";
 
@@ -32,7 +38,15 @@ async function TransferContent() {
     const account = await getAccountForUser(profile.id);
     if (!account) throw new Error("Bank account not found.");
 
-    return <TransferForm balance={ account.balance } />;
+    const allFullNames = await getAllUserFullNames();
+    allFullNames.unshift("---");
+    
+    const nameIndex = allFullNames.indexOf(profile.full_name);
+    if (nameIndex !== -1) {
+        allFullNames.splice(nameIndex, 1);
+    }
+
+    return <TransferForm balance={ account.balance } allUserFullNames={ allFullNames } />;
 }
 
 export default function TransferPage() {

@@ -9,7 +9,7 @@ import Image from "next/image";
 
 const MAX_DESC_LENGTH = 100;
 
-export default function TransferForm({ balance }) {
+export default function TransferForm({ balance, allUserFullNames }) {
     const [recipient, setRecipient] = useState("");
     const [recipientStatus, setRecipientStatus] = useState("empty");
     const [amount, setAmount] = useState("");
@@ -24,6 +24,7 @@ export default function TransferForm({ balance }) {
     useEffect(() => {
         if (!recipient.trim()) {
             setRecipientStatus("empty");
+            setAvatarUrl(null);
             return;
         }
 
@@ -56,8 +57,7 @@ export default function TransferForm({ balance }) {
     }
 
     const displayMessage = liveError || submitState.error || submitState.success;
-    console.log(displayMessage);
-    
+
     return (
         <main className={styles.wrapper}>
             <section className={styles.dashboardLink}>
@@ -84,24 +84,28 @@ export default function TransferForm({ balance }) {
                                     alt="avatar photo"
                                 />
                             )}
-                            <input
+                            <select
+                                value={ recipient }
                                 name="recipient"
-                                type="text"
-                                value={recipient}
                                 onChange={(e) => setRecipient(e.target.value)}
                                 placeholder="Recipient name"
                                 required
-                            />
+                            >
+                                {allUserFullNames.map((item) => (
+                                    <option key={ item } value={ item }>
+                                        { item }
+                                    </option>
+                                ))}
+                            </select>
                         </div>
                         <div className={styles.amountSelect}>
                             <input
                                 name="amount"
                                 type="text"
                                 inputMode="numeric"
-                                // pattern="[1-9][0-9]*"
                                 value={amount}
                                 onChange={handleAmountChange}
-                                placeholder="0"
+                                placeholder="---"
                                 required
                             />
                         </div>
@@ -116,11 +120,13 @@ export default function TransferForm({ balance }) {
                         </div>
                     </div>
                 </div>
-                <div className={styles.panel}>
-                    <div className={styles.transferMessage}>
-                        {displayMessage && <p>{displayMessage}</p>}
-                    </div>
-                    <div className={styles.transferButton}>
+                <div className={ `${ styles.panel } ${ styles.submissionArea }` }>
+                    {displayMessage && (
+                        <div className={ styles.fontBold }>
+                            <p>{displayMessage}</p>
+                        </div>
+                    )}
+                    <div>
                         <button
                             type="submit"
                             className={ btnStyles.btn }
@@ -134,122 +140,3 @@ export default function TransferForm({ balance }) {
         </main>
     );
 }
-
-
-
-// "use client";
-
-// import { use, useActionState, useEffect, useState } from "react";
-// import Link from "next/link";
-// import btnStyles from "@/app/components/button.module.css";
-// import styles from "./transfer.module.css";
-// import { checkRecipient, transferAST } from "./actions";
-
-// const MAX_DESC_LENGTH = 100;
-
-// export default function TransferForm({ balance }) {
-//     const [recipient, setRecipient] = useState("");
-//     const [recipientStatus, setRecipientStatus] = useState("empty");
-//     const [amount, setAmount] = useState("");
-//     const [description, setDescription] = useState("");
-// }
-
-
-
-// "use client";
-
-// import btnStyles from "@/app/components/button.module.css";
-// import Loading from "@/app/components/loadingMessage";
-// import { Suspense } from "react";
-// import styles from "./transfer.module.css";
-// import Link from "next/link";
-// import Image from "next/image";
-// import { useState } from 'react';
-// import { getAmount } from "./action";
-
-// async function Transfer() {
-//     // await connection();
-//     // const session = await auth();
-
-//     // if (!session?.user) {
-//     //     redirect('/login');
-//     // }
-
-//     // let profile;
-//     // try {
-//     //     profile = await requireProfile();
-//     // } catch {
-//     //     redirect('/login');
-//     // }
-
-//     // const account = await getAccountForUser(profile.id);
-//     // if (!account) throw new Error("Bank account not found.");
-
-//     const balance = await getAmount();
-
-//     const [value, setValue] = useState('');
-
-//     const handleChange = (e) => {
-//         // Replace anything that is not a digit (0-9) with an empty string
-//         const cleanedValue = e.target.value.replace(/[^0-9]/g, '');
-//         setValue(cleanedValue);
-
-//         // TODO:
-//         // Check if it's more than is in the balance
-//     };
-
-//     return (
-//         <main className={ styles.wrapper }>
-//             <section className={ styles.dashboardLink }>
-//                 <Link href="/dashboard">← Back to dashboard</Link>
-//             </section>
-//             <section className={ styles.sectionBalance }>
-//                 <div className={ styles.balance }>
-//                     <p className={ styles.textSM }>Available Balance</p>
-//                     <p className={ styles.balanceAmountText }>{ balance.toLocaleString() } <span>AST</span></p>
-//                     <p className={ styles.balanceFooter }>Astra Tokens</p>
-//                 </div>
-//             </section>
-//             <section className={ styles.sectionTransfer }>
-//                 <div className={ styles.panel }>
-//                     <div className={ styles.transferPanel }>
-//                         <div className={ styles.recipientSelect }>
-//                             {/* TODO */}
-//                         </div>
-//                         <div className={ styles.amountSelect }>
-//                             <input
-//                                 type="text"
-//                                 inputMode="numeric"
-//                                 pattern="[0-9]*"
-//                                 value={ value }
-//                                 onChange={ handleChange }
-//                                 placeholder="0"
-//                             />
-//                         </div>
-//                         <div className={ styles.descriptionPrompt }>
-//                             {/* TODO */}
-//                         </div>
-//                     </div>
-//                 </div>
-//                 <div className={ styles.panel }>
-//                     <div className={ styles.transferMessage }>
-//                             {/* TODO */}
-//                     </div>
-//                     <div className={ styles.transferButton }>
-//                             {/* TODO */}
-//                     </div>
-//                 </div>
-//             </section>
-//         </main>
-//     );
-// }
-
-// function TransferPage() {
-//     return (
-//         <Suspense fallback={ <Loading /> }>
-//             <Transfer />
-//         </Suspense>
-//     )
-// }
-
-// export default TransferPage;

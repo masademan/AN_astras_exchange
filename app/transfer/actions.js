@@ -60,19 +60,19 @@ export async function transferAST(prevState_, formData) {
 
 
     // Transfer the Astras
-    // const { error: senderAccountError } = await supabaseAdmin
-    //     .from("accounts")
-    //     .update({ balance: senderAccount.balance - amount })
-    //     .eq("id", senderAccount.id);
+    const { error: senderAccountError } = await supabaseAdmin
+        .from("accounts")
+        .update({ balance: senderAccount.balance - amount })
+        .eq("id", senderAccount.id);
 
-    // if (senderAccountError) throw new Error(senderAccountError.message);
+    if (senderAccountError) throw new Error(senderAccountError.message);
 
-    // const { error: recipientAccountError } = await supabaseAdmin
-    //     .from("accounts")
-    //     .update({ balance: recipientAccount.balance + amount })
-    //     .eq("id", recipientAccount.id);
+    const { error: recipientAccountError } = await supabaseAdmin
+        .from("accounts")
+        .update({ balance: recipientAccount.balance + amount })
+        .eq("id", recipientAccount.id);
 
-    // if (recipientAccountError) throw new Error(recipientAccountError.message);
+    if (recipientAccountError) throw new Error(recipientAccountError.message);
 
 
     // Add transaction to database
@@ -84,6 +84,6 @@ export async function transferAST(prevState_, formData) {
 
     if (transactionError) throw new Error(transactionError.message);
     
-    redirect("/transferSuccess");
+    redirect("/transfer/success");
     // return { error: null, success: `Sent ${amount.toLocaleString()} AST to ${recipientName}!` };
 }
