@@ -16,9 +16,7 @@ export default function AdminRole({ allRoleValues, allUserFullNames }) {
     const [roleChosen, setRoleChosen] = useState("---");
     const [currentRole, setCurrentRole] = useState(null);
 
-    const [_, formAction, isPending] = useActionState(setRole, {
-        error: null,
-    });
+    const [_, formAction, isPending] = useActionState(setRole);
     
     useEffect(() => {
         if (userChosen.trim() === "---") {
