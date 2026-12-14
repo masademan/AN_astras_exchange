@@ -1,0 +1,25 @@
+.centeredText {
+    font-size: 30px;
+
+    display: flex;
+    flex-direction: column;   /* Stacks multiple elements vertically */
+    justify-content: center;  /* Centers vertically (since direction is column) */
+    align-items: center;      /* Optional: centers horizontally */
+    min-height: 100dvh;
+}
+
+.panel {
+    box-shadow:
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
+  padding: 28px;
+  border-radius: 8px;
+  background-color: rgb(70, 58, 141);
+
+  align-items: center;
+  text-align: center;
+}
