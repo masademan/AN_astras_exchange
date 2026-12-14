@@ -96,6 +96,10 @@
     color: rgb(184, 184, 184);
 }
 
+.hoverDarken:hover {
+    color: rgb(184, 184, 184);
+}
+
 .transactionHeader {
     display: flex;
     justify-content: space-between;

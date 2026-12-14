@@ -10,15 +10,15 @@ import { connection } from 'next/server';
 import {
     getAccountForUser,
     getRecentTransactions,
-    isStaff,
     requireProfile,
     getNameByAccountID,
+    isStaff,
     isBanned,
     isFrozen,
 } from "@/lib/data";
-import styles from "./dashboard.module.css";
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import styles from "./dashboard.module.css";
 
 async function Dashboard() {
     await connection();
@@ -101,7 +101,7 @@ async function Dashboard() {
             <section className={ styles.panel }>
                 <div className={ styles.transactionHeader }>
                     <h2>Recent Activity</h2>
-                    <Link href="/transactions" className={ styles.fontBold }> View All</Link>
+                    <Link href="/transactions" className={ `${ styles.fontBold } ${ styles.hoverDarken }` }> View All</Link>
                 </div>
                 <div>{transactions.length === 0 ?
                     <p>No Transactions yet. Your banking activity will appear here</p>
