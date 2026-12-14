@@ -113,13 +113,17 @@
 
 .amountSelect {
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     margin-right: 10px;
 }
 
 .descriptionPrompt {
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
 }
 
 .submissionArea {

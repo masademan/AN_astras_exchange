@@ -1,0 +1,113 @@
+.wrapper {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 28px 22px 60px;
+}
+
+.panel {
+    box-shadow:
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
+  padding: 28px;
+  border-radius: 8px;
+  background-color: rgb(70, 58, 141);
+}
+
+.adminPageLink {
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.adminPageLink:hover {
+    color: rgb(184, 184, 184);
+}
+
+.sectionTransfer {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 32px;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: center;
+}
+
+.transferPanel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.senderSelect {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.senderNameSelect {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.senderBalance {
+    font-size: 16px;
+}
+
+.receiverSelect {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.receiverNameSelect {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.receiverBalance {
+    font-size: 16px;
+}
+
+.amountSelect {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.descriptionPrompt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.submissionArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.transferButtons {
+    gap: 15px;
+    display: flex;
+    justify-items: center;
+}

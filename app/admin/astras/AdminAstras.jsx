@@ -19,7 +19,8 @@ const MAX_DESC_LENGTH = 100;
 
 function isNumeric(str) {
   if (typeof str !== 'string') return false;
-  return str.trim() !== '' && Number.isFinite(Number(str));
+  const cleaned = str.replace(/,/g, '');
+  return str.trim() !== '' && Number.isFinite(Number(cleaned));
 }
 
 export default function AdminAstras({ allFullNames }) {
@@ -91,6 +92,8 @@ export default function AdminAstras({ allFullNames }) {
         displayMessage = `Description is too long (${description.length}/${MAX_DESC_LENGTH})`;
     }
 
+    console.log(isNumeric(receiverBalance));
+
     return (
         <main className={ styles.wrapper }>
             <section className={styles.adminPageLink}>
@@ -122,7 +125,7 @@ export default function AdminAstras({ allFullNames }) {
                                 ))}
                             </select>
                         </div>
-                        <p className={ styles.senderBalance }>Sender Balance: { senderBalance } Astra{isNumeric(senderBalance) && Number(senderBalance) !== 1 && "s"}</p>
+                        <p className={ styles.senderBalance }>Sender Balance: <br/> { senderBalance } Astra{((isNumeric(senderBalance) && Number(senderBalance) !== 1) || senderBalance === "∞") && "s"}</p>
                     </div>
                     
                     <div className={ styles.receiverSelect }>
@@ -149,7 +152,7 @@ export default function AdminAstras({ allFullNames }) {
                                 ))}
                             </select>
                         </div>
-                        <p className={ styles.receiverBalance }>Receiver Balance: { receiverBalance } Astra{isNumeric(receiverBalance) && Number(receiverBalance) !== 1 && "s"}</p>
+                        <p className={ styles.receiverBalance }>Receiver Balance: <br/> { receiverBalance } Astra{((isNumeric(receiverBalance) && Number(receiverBalance) !== 1) || receiverBalance === "∞") && "s"}</p>
                     </div>
 
                     

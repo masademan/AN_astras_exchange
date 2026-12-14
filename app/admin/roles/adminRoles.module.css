@@ -52,7 +52,9 @@
 
 .roleSelect {
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
 }
 
 .submissionArea {
