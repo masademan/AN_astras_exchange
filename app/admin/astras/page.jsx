@@ -3,13 +3,14 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import {
+    getAllUserFullNames,
     requireProfile,
     isStaff,
 } from "@/lib/data";
 import Loading from "@/app/components/loadingMessage";
-import styles from "./adminAstras.module.css";
+import AdminAstras from "./AdminAstras";
 
-async function AdminAstras() {
+async function Astras() {
     await connection();
     const session = await auth();
 
@@ -27,16 +28,24 @@ async function AdminAstras() {
     if (!isStaff(profile.role)) {
         redirect("/dashboard");
     }
+        
+    const allFullNames = await getAllUserFullNames();
+    allFullNames.unshift("---");
+    
+    const nameIndex = allFullNames.indexOf(profile.full_name);
+    if (nameIndex !== -1) {
+        allFullNames.splice(nameIndex, 1);
+    }
 
     return (
-        <main>test astras</main>
+        <AdminAstras allUserFullNames={ allFullNames } />
     );
 }
 
-export default function AdminAstrasPage() {
+export default function AstrasPage() {
     return (
         <Suspense fallback={ <Loading /> }>
-            <AdminAstras />
+            <Astras />
         </Suspense>
     );
 }

@@ -3,13 +3,15 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import {
+    getRoleValues,
+    getAllUserFullNames,
     requireProfile,
     isStaff,
 } from "@/lib/data";
 import Loading from "@/app/components/loadingMessage";
-import styles from "./adminRoles.module.css";
+import AdminRole from "./AdminRole";
 
-async function AdminRoles() {
+async function Roles() {
     await connection();
     const session = await auth();
 
@@ -28,15 +30,26 @@ async function AdminRoles() {
         redirect("/dashboard");
     }
 
+    const allRoleValues = await getRoleValues();
+    allRoleValues.unshift("---");
+    
+    const allFullNames = await getAllUserFullNames();
+    allFullNames.unshift("---");
+    
+    const nameIndex = allFullNames.indexOf(profile.full_name);
+    if (nameIndex !== -1) {
+        allFullNames.splice(nameIndex, 1);
+    }
+
     return (
-        <main>test roles</main>
+        <AdminRole allRoleValues={ allRoleValues } allUserFullNames={ allFullNames } />
     );
 }
 
-export default function AdminRolesPage() {
+export default function RolesPage() {
     return (
         <Suspense fallback={ <Loading /> }>
-            <AdminRoles />
+            <Roles />
         </Suspense>
     );
 }
