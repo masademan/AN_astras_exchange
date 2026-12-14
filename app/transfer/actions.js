@@ -84,6 +84,6 @@ export async function transferAST(prevState_, formData) {
 
     if (transactionError) throw new Error(transactionError.message);
     
-    redirect("/transfer/success");
+    redirect(`/transfer/success?recipientId=${recipient.id}&amount=${amount}`);
     // return { error: null, success: `Sent ${amount.toLocaleString()} AST to ${recipientName}!` };
 }
