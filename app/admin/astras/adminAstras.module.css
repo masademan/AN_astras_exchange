@@ -111,3 +111,7 @@
     display: flex;
     justify-items: center;
 }
+
+.fontBold {
+    font-weight: bold;
+}
