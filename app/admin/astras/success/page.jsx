@@ -4,7 +4,7 @@ import { connection } from 'next/server';
 import { Suspense } from "react";
 import {
     requireProfile,
-    isBanned,
+    isStaff,
 } from "@/lib/data";
 import TransferSuccess from "./TransferSuccess";
 import Loading from "@/app/components/loadingMessage";
@@ -24,8 +24,8 @@ async function Success({ searchParams }) {
         redirect('/login');
     }
 
-    if (isBanned(profile.role)) {
-        redirect("/banned");
+    if (!isStaff(profile.role)) {
+        redirect("/dashboard");
     }
 
     const params = await searchParams;

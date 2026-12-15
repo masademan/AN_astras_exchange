@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import {
     requireProfile,
     isBanned,
+    isFrozen,
 } from "@/lib/data";
 import TransferSuccess from "./TransferSuccess";
 import Loading from "@/app/components/loadingMessage";
@@ -22,6 +23,10 @@ async function Success({ searchParams }) {
         profile = await requireProfile();
     } catch {
         redirect('/login');
+    }
+
+    if (isFrozen(profile.role)) {
+        redirect("/dashboard");
     }
 
     if (isBanned(profile.role)) {
