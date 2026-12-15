@@ -4,12 +4,13 @@ import Loading from "@/app/components/loadingMessage";
 import { auth } from "@/auth";
 import { Suspense } from "react";
 import { connection } from 'next/server';
+import { redirect } from "next/dist/server/api-utils";
 import {
     getAccountForUser,
     getRecentTransactions,
-    isStaff,
     requireProfile,
     getNameByAccountID,
+    isBanned,
 } from "@/lib/data";
 import styles from "./transactions.module.css";
 import Link from "next/link";
@@ -27,6 +28,10 @@ async function TransactionList() {
         profile = await requireProfile();
     } catch {
         redirect('/login');
+    }
+
+    if (isBanned(profile.role)) {
+        redirect("/dashboard");
     }
 
     const account = await getAccountForUser(profile.id);
