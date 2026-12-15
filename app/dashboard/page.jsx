@@ -44,6 +44,7 @@ async function Dashboard() {
 
     const maxTransactions = 15;
     const transactions = await getRecentTransactions(account.id, maxTransactions);
+    const slightlyMoreTransactions = await getRecentTransactions(account.id, maxTransactions + 1);
 
     // console.log(session);
 
@@ -123,7 +124,7 @@ async function Dashboard() {
                                 <p>{ getNameByAccountID(transaction.to_account_id) }</p>
                             </div>
                         ))}
-                        {transactions.length === maxTransactions && 
+                        {slightlyMoreTransactions.length === maxTransactions + 1 && 
                             <div className={ transactionStyles.transactionContinue }>
                                 <p>. . .</p>
                             </div>

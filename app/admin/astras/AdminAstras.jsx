@@ -92,7 +92,7 @@ export default function AdminAstras({ allFullNames }) {
         displayMessage = `Description is too long (${description.length}/${MAX_DESC_LENGTH})`;
     }
 
-    console.log(isNumeric(receiverBalance));
+    // console.log(isNumeric(receiverBalance));
 
     return (
         <main className={ styles.wrapper }>
